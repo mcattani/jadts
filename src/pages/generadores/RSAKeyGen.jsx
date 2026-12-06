@@ -7,6 +7,7 @@ import {
     FaExclamationTriangle
 } from "react-icons/fa";
 import SEO from "../../components/SEO";
+import forge from "node-forge";
 
 export default function RSAKeyGen() {
 
@@ -17,17 +18,66 @@ export default function RSAKeyGen() {
     const [error, setError] = useState("");
 
     async function handleGenerar() {
-        return
+        // Activamos el indicador de generación y limpiamos resultados anteriores
+        setGenerando(true);
+        setError("");
+        setClavePublica("");
+        setClavePrivada("");
+
+        try {
+            // Generamos el par de claves RSA de forma asíncrona
+            const keyPair = await new Promise((resolve, reject) => {
+                forge.pki.rsa.generateKeyPair(
+                    {
+                        bits: parseInt(tamanoClave, 10),
+                        e: 0x10001
+                    },
+                    (err, keyPair) => {
+                        if (err) {
+                            reject(err);
+                        } else {
+                            resolve(keyPair);
+                        }
+                    }
+                );
+            });
+
+            // Convertimos la clave pública al formato PEM (SPKI)
+            const publicKey = forge.pki.publicKeyToPem(keyPair.publicKey);
+
+            // Convertimos la clave privada al formato PEM (PKCS#8)
+            const privateKeyInfo = forge.pki.wrapRsaPrivateKey(
+                forge.pki.privateKeyToAsn1(keyPair.privateKey)
+            );
+
+            const privateKey = forge.pem.encode({
+                type: "PRIVATE KEY",
+                body: forge.asn1.toDer(privateKeyInfo).getBytes()
+            });
+
+            // Guardamos ambas claves para mostrarlas en la interfaz.
+            setClavePublica(publicKey);
+            setClavePrivada(privateKey);
+
+        } catch (err) {
+            // Informamos si ocurre algún problema durante la generación o exportación
+            console.error("Error al generar las claves RSA:", err);
+            setError("Error al generar las claves RSA.");
+
+        } finally {
+            // Desactivamos el indicador independientemente del resultado.
+            setGenerando(false);
+        }
     }
 
     function handleTamanoClave(event) {
-        return
+        setTamanoClave(event.target.value);
     }
 
     function handleCopiarPublica() {
         navigator.clipboard.writeText(clavePublica);
     }
-    
+
     function handleCopiarPrivada() {
         navigator.clipboard.writeText(clavePrivada);
     }
