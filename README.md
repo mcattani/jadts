@@ -28,6 +28,7 @@ El proyecto está actualmente **en construcción**. [The Nerdy Apprentice](https
 - **Contraseñas** - Generador de contraseñas seguras
 - **Códigos QR** - Generador de códigos QR
 - **BIP-39** - Generador de frases mnemónicas compatibles con BIP-39
+- **Claves RSA** - Generador de pares de claves RSA en formato PEM (2048, 3072 o 4096 bits)
 
 ### Formatters
 - **JSONFormatter** - Formateador y validador de JSON
@@ -61,6 +62,7 @@ La siguiente lista refleja las versiones declaradas en `package.json` y queda al
 - **crypto-js** ^4.2.0 - Utilidades criptográficas
 - **jose** ^6.2.3 - JWT (JSON Web Tokens)
 - **bcryptjs** ^3.0.3 - Hashing Bcrypt
+- **node-forge** ^1.4.4 - Generación y manejo de claves RSA
 - **uuid** ^14.0.1 - Generación de UUIDs
 - **react-qr-code** ^2.2.0 - Generador de códigos QR
 - **lorem-ipsum** ^3.0.0 - Generador de Lorem Ipsum
