@@ -4,7 +4,7 @@ import {
     FaFingerprint, FaShieldAlt,
     FaLock, FaIdCard, FaFileCode,
     FaUserLock, FaDatabase, FaLink,
-    FaSeedling, FaCheckDouble
+    FaSeedling, FaCheckDouble, FaKeyboard
 } from "react-icons/fa";
 
 export const tools = [
@@ -25,7 +25,7 @@ export const tools = [
     {
         name: "Passwords",
         path: "/passgenerator",
-        icon: FaKey,
+        icon: FaKeyboard,
         category: "Generadores",
         description: "Generador de contraseñas"
     },
@@ -112,5 +112,12 @@ export const tools = [
         icon: FaCheckDouble,
         category: "Crypto",
         description: "Valida frases mnemónicas compatibles con BIP-39"
+    },
+    {
+        name: "Generador de Claves RSA",
+        path: "/rsakeygen",
+        icon: FaKey,
+        category: "Generadores",
+        description: "Genera pares de claves criptográficas RSA"
     }
 ]
