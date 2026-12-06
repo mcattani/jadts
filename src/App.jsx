@@ -25,6 +25,7 @@ const SQLFormatter = lazy(() => import('./pages/formatters/SQLFormatter'));
 const URLMod = lazy(() => import('./pages/encoders/URLMod'));
 const BIP39Mod = lazy(() => import('./pages/generadores/BIP39Mod'));
 const BIP39ValMod = lazy(() => import('./pages/crypto/BIP39ValMod'));
+const RSAKeyGen = lazy(() => import('./pages/generadores/RSAKeyGen'));
 
 // Spinner simple para mostrar mientras se carga la página
 const PageLoader = () => (
@@ -66,6 +67,7 @@ function App() {
             <Route path='/urlmod' element={<URLMod />} />
             <Route path='/bip39mod' element={<BIP39Mod />} />
             <Route path='/bip39valmod' element={<BIP39ValMod />} />
+            <Route path='/rsakeygen' element={<RSAKeyGen />} />
             {/*Ruta no existente*/}
             <Route path='*' element={<NotFound />} />
           </Routes>
